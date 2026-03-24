@@ -61,3 +61,7 @@ i {
   color: #64748b;
   text-align: center;
 }
+
+.list-certificates {
+  max-width: 672px;
+}
