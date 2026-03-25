@@ -7,10 +7,11 @@ import { BaseUi } from './_components/base-ui/base-ui';
 import { CertificateItem } from './_components/certificate-item/certificate-item';
 import { Certificates } from "./pages/certificates/certificates";
 import { FormCertificates } from "./pages/form-certificates/form-certificates";
+import { Certificate } from "./pages/certificate/certificate";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Navbar, PrimaryButton, SecondaryButton, BaseUi, CertificateItem, Certificates, FormCertificates],
+  imports: [RouterOutlet, Navbar, PrimaryButton, SecondaryButton, BaseUi, CertificateItem, Certificates, FormCertificates, Certificate],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
