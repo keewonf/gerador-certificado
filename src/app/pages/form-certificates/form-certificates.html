@@ -1,4 +1,4 @@
-<div class="d-flex flex-column align-items-center">
+<form #form="ngForm" novalidate class="d-flex flex-column align-items-center">
   <div class="content-titles">
     <h1 class="fw-bold custom-title">Geração de certificado</h1>
     <p class="mb-4 custom-subtitle">Preencha os dados para gerar um novo certificado</p>
@@ -7,38 +7,91 @@
     <h2 class="card-title">Novo certificado</h2>
     <div class="mb-3 custom-input-group">
       <label for="name" class="form-label">Nome completo</label>
-      <input id="name" type="text" class="form-control custom-input" placeholder="Nome do aluno" />
-      <div class="error-message d-flex align-items-center">
-        <i class="ph ph-warning-circle"></i>
-        <p class="m-0">Error message</p>
-      </div>
+      <input
+        [(ngModel)]="name"
+        #nameRef="ngModel"
+        minlength="2"
+        maxlength="150"
+        required
+        id="name"
+        name="name"
+        type="text"
+        class="form-control custom-input"
+        placeholder="Nome do aluno"
+      />
+      @if (nameRef.invalid && nameRef.touched) {
+        @if (nameRef.errors?.['required']) {
+          <div class="error-message d-flex align-items-center">
+            <i class="ph ph-warning-circle"></i>
+            <p class="m-0">O nome do aluno é obrigatório</p>
+          </div>
+        }
+        @if (nameRef.errors?.['minlength']) {
+          <div class="error-message d-flex align-items-center">
+            <i class="ph ph-warning-circle"></i>
+            <p class="m-0">O nome do aluno deve ter no mínimo 2 caracteres</p>
+          </div>
+        }
+      }
     </div>
     <div class="mb-3 d-flex align-items-end custom-input-group">
       <div class="flex-grow-1 me-2">
         <label for="activity" class="form-label">Atividade</label>
         <input
+          [(ngModel)]="activity"
+          #activityRef="ngModel"
+          minlength="3"
+          maxlength="50"
+          required
           id="activity"
+          name="activity"
           type="text"
           class="form-control custom-input"
           placeholder="Atividade exercida"
         />
+        @if (activityRef.invalid && activityRef.touched) {
+          @if (activityRef.errors?.['required']) {
+            <div class="error-message d-flex align-items-center">
+              <i class="ph ph-warning-circle"></i>
+              <p class="m-0">O nome da tividade é obrigatório</p>
+            </div>
+          }
+          @if (activityRef.errors?.['minlength']) {
+            <div class="error-message d-flex align-items-center">
+              <i class="ph ph-warning-circle"></i>
+              <p class="m-0">O nome da atividade deve ter no mínimo 50 caracteres</p>
+            </div>
+          }
+        }
       </div>
 
-      <app-secondary-button></app-secondary-button>
+      <app-secondary-button
+        [ngStyle]="
+          activityRef.invalid &&
+          activityRef.touched &&
+          (activityRef.errors?.['required'] || activityRef.errors?.['minlength'])
+            ? { 'margin-bottom': '24px' }
+            : {}
+        "
+      ></app-secondary-button>
     </div>
     <div class="activities-group">
       <label class="form-label">Lista de atividades</label>
       <div class="item-list w-100">
-        <div class="item">
-          <span class="item-text">Configuração com Angular</span>
-          <div class="remove-btn">
-            <i class="ph-bold ph-x"></i>
+        @for (activity of activities; track $index) {
+          <div class="item">
+            <span class="item-text">{{ activity }}</span>
+            <div class="remove-btn">
+              <i class="ph-bold ph-x"></i>
+            </div>
           </div>
-        </div>
-        <hr />
+          @if ($index + 1 != activities.length) {
+            <hr />
+          }
+        }
       </div>
     </div>
 
     <app-primary-button></app-primary-button>
   </div>
-</div>
+</form>
