@@ -4,6 +4,7 @@
 
 .btn-back {
   gap: 6px;
+  cursor: pointer;
 }
 
 .btn-back p {
@@ -15,7 +16,7 @@
   color: #64748b;
 }
 
-.btn-voltar i {
+.btn-back i {
   font-size: 20px;
   color: #64748b;
 }
