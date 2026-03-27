@@ -10,17 +10,17 @@
   height: 40px;
 }
 
-.active {
-  color: #3b5ac2;
-}
-
 .nav-link {
   padding: 6px !important;
 }
 
-.nav-link.active {
+.nav-item.active .nav-link {
   color: #3b5ac2;
   font-weight: 600;
+}
+
+.nav-item.active i {
+  color: #3b5ac2;
 }
 
 .nav-item {
