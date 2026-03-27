@@ -8,7 +8,7 @@
     <div class="mb-3 custom-input-group">
       <label for="name" class="form-label">Nome completo</label>
       <input
-        [(ngModel)]="name"
+        [(ngModel)]="certificate.name"
         #nameRef="ngModel"
         minlength="2"
         maxlength="150"
@@ -19,7 +19,7 @@
         class="form-control custom-input"
         placeholder="Nome do aluno"
       />
-      @if (nameRef.invalid && nameRef.touched) {
+      @if (validateField(nameRef)) {
         @if (nameRef.errors?.['required']) {
           <div class="error-message d-flex align-items-center">
             <i class="ph ph-warning-circle"></i>
@@ -49,49 +49,35 @@
           class="form-control custom-input"
           placeholder="Atividade exercida"
         />
-        @if (activityRef.invalid && activityRef.touched) {
-          @if (activityRef.errors?.['required']) {
-            <div class="error-message d-flex align-items-center">
-              <i class="ph ph-warning-circle"></i>
-              <p class="m-0">O nome da tividade é obrigatório</p>
-            </div>
-          }
-          @if (activityRef.errors?.['minlength']) {
-            <div class="error-message d-flex align-items-center">
-              <i class="ph ph-warning-circle"></i>
-              <p class="m-0">O nome da atividade deve ter no mínimo 50 caracteres</p>
-            </div>
-          }
-        }
       </div>
 
       <app-secondary-button
-        [ngStyle]="
-          activityRef.invalid &&
-          activityRef.touched &&
-          (activityRef.errors?.['required'] || activityRef.errors?.['minlength'])
-            ? { 'margin-bottom': '24px' }
-            : {}
-        "
+        [disabled]="!isActivityValid()"
+        textButtonSecondary="Adicionar"
+        phClass="ph ph-plus"
+        (click)="handleAddActivity()"
       ></app-secondary-button>
     </div>
     <div class="activities-group">
       <label class="form-label">Lista de atividades</label>
       <div class="item-list w-100">
-        @for (activity of activities; track $index) {
+        @for (activity of certificate.activities; track $index) {
           <div class="item">
             <span class="item-text">{{ activity }}</span>
-            <div class="remove-btn">
+            <div class="remove-btn" (click)="handleRemoveActivity($index)">
               <i class="ph-bold ph-x"></i>
             </div>
           </div>
-          @if ($index + 1 != activities.length) {
+          @if ($index + 1 != certificate.activities.length) {
             <hr />
           }
         }
       </div>
     </div>
-
-    <app-primary-button></app-primary-button>
+    <app-primary-button
+      [disabled]="!validateForm()"
+      (click)="handleSubmit()"
+      [buttonText]="'Gerar certificado'"
+    ></app-primary-button>
   </div>
 </form>
