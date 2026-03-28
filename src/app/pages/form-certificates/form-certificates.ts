@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { PrimaryButton } from '../../_components/primary-button/primary-button';
 import { SecondaryButton } from '../../_components/secondary-button/secondary-button';
-import { FormsModule, NgModel } from '@angular/forms';
+import { FormsModule, NgForm, NgModel } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Certificate } from '../../interfaces/certificate.interface';
 import { CertificateService } from '../../_services/certificate-service';
+import { v4 as uuidv4 } from 'uuid';
 
 @Component({
   selector: 'app-form-certificates',
@@ -13,9 +14,11 @@ import { CertificateService } from '../../_services/certificate-service';
   styleUrl: './form-certificates.css',
 })
 export class FormCertificates {
-  constructor(private certificateService: CertificateService){}
+  constructor(private certificateService: CertificateService) {}
+  @ViewChild('form') form!: NgForm;
 
   certificate: Certificate = {
+    id: '',
     activities: [],
     name: '',
     issueDate: '',
@@ -31,7 +34,7 @@ export class FormCertificates {
   }
 
   isActivityValid() {
-    return this.activity.trim().length >= 3;
+    return !this.activity || this.activity.trim().length >= 3;
   }
 
   handleAddActivity() {
@@ -48,8 +51,17 @@ export class FormCertificates {
   }
 
   handleSubmit() {
-    this.certificate.issueDate = this.currentDate();
-    this.certificateService.addCertificate(this.certificate)
+    const newCertificate = {
+      ...this.certificate,
+      activities: [...this.certificate.activities],
+      id: uuidv4(),
+      issueDate: this.currentDate(),
+    };
+
+    this.certificateService.addCertificate(newCertificate);
+
+    this.certificate = this.resetFormState();
+    this.form.resetForm();
   }
 
   currentDate() {
@@ -61,5 +73,14 @@ export class FormCertificates {
     const formattedDate = `${day}/${month}/${year}`;
 
     return formattedDate;
+  }
+
+  resetFormState() {
+    return {
+      id: '',
+      activities: [],
+      name: '',
+      issueDate: '',
+    };
   }
 }
