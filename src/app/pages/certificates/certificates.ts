@@ -18,6 +18,6 @@ export class Certificates implements OnInit {
   constructor(private certificateService: CertificateService) {}
 
   ngOnInit(): void {
-    this.certificates = this.certificateService.certificates
+    this.certificates = this.certificateService.certificates.reverse();
   }
 }
