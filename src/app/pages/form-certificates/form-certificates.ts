@@ -15,7 +15,10 @@ import { Router } from '@angular/router';
   styleUrl: './form-certificates.css',
 })
 export class FormCertificates {
-  constructor(private certificateService: CertificateService, private route: Router) {}
+  constructor(
+    private certificateService: CertificateService,
+    private route: Router,
+  ) {}
   @ViewChild('form') form!: NgForm;
 
   certificate: Certificate = {
@@ -61,7 +64,7 @@ export class FormCertificates {
 
     this.certificateService.addCertificate(newCertificate);
 
-    this.route.navigate(['certificates', this.certificate.id])
+    this.route.navigate(['certificates', newCertificate.id]);
 
     //this.certificate = this.resetFormState();
     //this.form.resetForm();
