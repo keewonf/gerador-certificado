@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { SecondaryButton } from '../secondary-button/secondary-button';
 import { Router } from '@angular/router';
 
@@ -9,10 +9,13 @@ import { Router } from '@angular/router';
   styleUrl: './certificate-item.css',
 })
 export class CertificateItem {
-  id: string = '6';
-  constructor(private router: Router){}
+  @Input() studentName: string = '';
+  @Input() issueDate: string = '';
+  @Input() id:string = '0';
 
-  redirectCertificate(){
-    this.router.navigate(['/certificates', 2])
+  constructor(private router: Router) {}
+
+  redirectCertificate() {
+    this.router.navigate(['/certificates', this.id]);
   }
 }
