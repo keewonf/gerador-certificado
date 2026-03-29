@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 import { Certificate } from '../../interfaces/certificate.interface';
 import { CertificateService } from '../../_services/certificate-service';
 import { v4 as uuidv4 } from 'uuid';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-form-certificates',
@@ -14,7 +15,7 @@ import { v4 as uuidv4 } from 'uuid';
   styleUrl: './form-certificates.css',
 })
 export class FormCertificates {
-  constructor(private certificateService: CertificateService) {}
+  constructor(private certificateService: CertificateService, private route: Router) {}
   @ViewChild('form') form!: NgForm;
 
   certificate: Certificate = {
@@ -60,8 +61,10 @@ export class FormCertificates {
 
     this.certificateService.addCertificate(newCertificate);
 
-    this.certificate = this.resetFormState();
-    this.form.resetForm();
+    this.route.navigate(['certificates', this.certificate.id])
+
+    //this.certificate = this.resetFormState();
+    //this.form.resetForm();
   }
 
   currentDate() {
