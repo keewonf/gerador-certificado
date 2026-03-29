@@ -1,59 +1,87 @@
-# GeradorCertificado
+# Gerador de Certificados
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+Aplicacao web para criacao, listagem e download de certificados.
 
-## Development server
+Este foi meu primeiro projeto em Angular, desenvolvido durante o curso de Angular da Rocketseat.
 
-To start a local development server, run:
+## Sobre o projeto
 
-```bash
-ng serve
-```
+O Gerador de Certificados permite:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- cadastrar nome do aluno e atividades concluidas
+- gerar certificado com data de emissao automatica
+- salvar historico no navegador com localStorage
+- visualizar certificados gerados
+- baixar o certificado como imagem PNG
 
-## Code scaffolding
+## Tecnologias utilizadas
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Angular 21
+- TypeScript
+- Bootstrap 5
+- Phosphor Icons
+- html2canvas
+- uuid
 
-```bash
-ng generate component component-name
-```
+## Como executar localmente
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+1. Clone o repositorio
+2. Instale as dependencias
+3. Rode o projeto
 
 ```bash
-ng test
+npm install
+npm start
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Aplicacao disponivel em:
 
 ```bash
-ng e2e
+http://localhost:4200
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Scripts disponiveis
 
-## Additional Resources
+- `npm start`: inicia o servidor de desenvolvimento
+- `npm run build`: gera build de producao
+- `npm run watch`: build em modo watch
+- `npm test`: executa testes
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Rotas da aplicacao
+
+- `/`: lista de certificados
+- `/certificates/new`: formulario para gerar certificado
+- `/certificates/:id`: visualizacao de certificado com opcao de download
+
+## Screenshots
+
+### Tela inicial sem certificados
+
+![Tela inicial sem certificados](public/docs/screenshots/home_semCertificadoGerado.jpeg)
+
+### Tela de formulario para gerar certificado
+
+![Formulario de geracao](public/docs/screenshots/formGerarCertificado.jpeg)
+
+### Lista de certificados gerados
+
+![Lista de certificados](public/docs/screenshots/home.jpeg)
+
+### Visualizacao e download do certificado
+
+![Visualizacao do certificado](public/docs/screenshots/certifcate-page-download.jpeg)
+
+## Aprendizados
+
+Durante este projeto, pratiquei:
+
+- estrutura de componentes com Angular standalone
+- roteamento entre paginas
+- formularios com validacao
+- gerenciamento de estado simples em servico
+- persistencia local com localStorage
+- manipulacao de DOM para exportar imagem com html2canvas
+
+## Autor
+
+Lucas Moura
