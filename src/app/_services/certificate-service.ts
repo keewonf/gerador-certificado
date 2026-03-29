@@ -5,13 +5,12 @@ import { Certificate } from '../interfaces/certificate.interface';
   providedIn: 'root',
 })
 export class CertificateService {
-  certificates: Certificate[] = []
+  certificates: Certificate[] = [];
 
-  constructor(){}
+  constructor() {}
 
-  addCertificate(certificate: Certificate){
-    this.certificates.push(certificate)
-    console.log(this.certificates)
-    localStorage.setItem('certificates', JSON.stringify(this.certificates))
+  addCertificate(certificate: Certificate) {
+    this.certificates.push(certificate);
+    localStorage.setItem('certificates', JSON.stringify(this.certificates));
   }
 }
